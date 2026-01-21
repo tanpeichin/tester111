@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404WEAR | Custom Payment System Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #000;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 3px solid #ff4141;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .step.active .step-number {
+            background-color: #000;
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .step.active .step-title {
+            color: #000;
+        }
+        
+        /* Cart Section */
+        .cart-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cart-section h2 {
+            color: #000;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #666;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: #ff4141;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-value {
+            margin: 0 15px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        .remove-item:hover {
+            color: #ff4141;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .cart-empty i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        /* Order Summary */
+        .order-summary {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            width: 350px;
+        }
+        
+        .order-summary h2 {
+            color: #000;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.5rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .total-amount {
+            color: #ff4141;
+        }
+        
+        /* Customer & Payment Sections */
+        .customer-section, .payment-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-title {
+            color: #000;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #000;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-method {
+            flex: 1;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: #ccc;
+        }
+        
+        .payment-method.selected {
+            border-color: #000;
+            background-color: #f8f8f8;
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #000;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #333;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        /* Receipt Section */
+        .receipt-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .receipt-title {
+            font-size: 2rem;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .receipt-id {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .receipt-details {
+            margin: 30px 0;
+        }
+        
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .receipt-row.total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 2px solid #000;
+            border-bottom: none;
+            margin-top: 15px;
+            padding-top: 20px;
+        }
+        
+        .receipt-items {
+            margin: 25px 0;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+        
+        /* Demo Instructions */
+        .demo-instructions {
+            background-color: #e9f7fe;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 5px solid #17a2b8;
+        }
+        
+        .demo-instructions h3 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+        }
+        
+        .demo-instructions p {
+            margin-bottom: 10px;
+        }
+        
+        .url-example {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        .demo-badge {
+            display: inline-block;
+            background-color: #ff4141;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .order-summary {
+                width: 100%;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .checkout-steps {
+                flex-wrap: wrap;
+            }
+            
+            .step {
+                margin: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .cart-section, .order-summary, .customer-section, .payment-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">404WEAR</div>
+            <div class="tagline">PREMIUM FASHION</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="demo-badge">ACADEMIC PROJECT DEMO - SIMULATED PAYMENT SYSTEM</div>
+        
+        <h1>Secure Checkout</h1>
+        
+        <div class="checkout-steps">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-title">Cart</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-title">Details</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-title">Payment</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-title">Confirm</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="cart-section">
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items">
+                    <!-- Cart items will be dynamically inserted here -->
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <p>Add items from the Wix store to see them here</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">RM 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="shipping">RM 10.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (6%):</span>
+                    <span id="tax">RM 0.00</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span class="total-amount" id="total">RM 0.00</span>
+                </div>
+                
+                <button class="btn btn-primary" id="proceed-btn" style="margin-top: 30px;">Proceed to Details</button>
+                <button class="btn btn-secondary" id="reset-cart" style="margin-top: 10px;">Reset Cart</button>
+            </div>
+        </div>
+        
+        <div class="customer-section" id="customer-section" style="display: none;">
+            <h2 class="section-title">Customer Information</h2>
+            <p>Please provide your details for order processing.</p>
+            
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" class="form-control" value="Isabel Sia En Xi">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="form-control" value="isabel@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" value="1234567890">
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Shipping Address</label>
+                <textarea id="address" class="form-control" rows="3">123 Fashion Street, Kuala Lumpur, Malaysia</textarea>
+            </div>
+            
+            <button class="btn btn-primary" id="proceed-to-payment">Proceed to Payment</button>
+            <button class="btn btn-secondary" id="back-to-cart">Back to Cart</button>
+        </div>
+        
+        <div class="payment-section" id="payment-section" style="display: none;">
+            <h2 class="section-title">Payment Method</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-method" id="credit-card">
+                    <i class="far fa-credit-card"></i>
+                    <div>Credit Card</div>
+                </div>
+                <div class="payment-method" id="paypal">
+                    <i class="fab fa-cc-paypal"></i>
+                    <div>PayPal</div>
+                </div>
+                <div class="payment-method" id="bank-transfer">
+                    <i class="fas fa-university"></i>
+                    <div>Bank Transfer</div>
+                </div>
+            </div>
+            
+            <div id="credit-card-form">
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" class="form-control" value="4242 4242 4242 4242">
+                </div>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" class="form-control" value="12/28">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" class="form-control" value="123">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" class="form-control" value="Isabel Sia">
+                </div>
+            </div>
+            
+            <button class="btn btn-success" id="complete-payment">Complete Payment</button>
+            <button class="btn btn-secondary" id="back-to-details">Back to Details</button>
+        </div>
+        
+        <div class="receipt-section" id="receipt-section">
+            <div class="receipt-header">
+                <div class="receipt-title">Payment Successful!</div>
+                <div class="receipt-id">Order #<span id="receipt-order-id">404-001</span></div>
+                <p>Thank you for your purchase. A confirmation email has been sent to <span id="receipt-email">isabel@example.com</span></p>
+            </div>
+            
+            <div class="receipt-details">
+                <div class="receipt-row">
+                    <span>Date:</span>
+                    <span id="receipt-date">January 21, 2026</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Customer:</span>
+                    <span id="receipt-customer">Isabel Sia En Xi</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Payment Method:</span>
+                    <span id="receipt-payment-method">Credit Card ending in 4242</span>
+                </div>
+            </div>
+            
+            <div class="receipt-items">
+                <h3>Items Purchased</h3>
+                <div id="receipt-items-list">
+                    <!-- Receipt items will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="receipt-details">
+                <div class="receipt-row">
+                    <span>Subtotal:</span>
+                    <span id="receipt-subtotal">RM 0.00</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Shipping:</span>
+                    <span id="receipt-shipping">RM 10.00</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Tax:</span>
+                    <span id="receipt-tax">RM 0.00</span>
+                </div>
+                <div class="receipt-row total">
+                    <span>Total:</span>
+                    <span id="receipt-total">RM 0.00</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="new-order">Start New Order</button>
+        </div>
+        
+        <div class="demo-instructions">
+            <h3>Demo Instructions</h3>
+            <p>This is a simulated payment system for academic project demonstration.</p>
+            <p>To add items to the cart from your Wix store, create links with URL parameters like:</p>
+            <div class="url-example">https://tanpeichin.github.io/checkoutpaymentsystem/?product=KnittedGolfSweater&price=275</div>
+            <p>You can also add quantity and image parameters:</p>
+            <div class="url-example">https://tanpeichin.github.io/checkoutpaymentsystem/?product=T-Shirt&price=49.99&quantity=2&image=tshirt</div>
+            <p>Current cart contains <span id="item-count">0</span> item(s) with a total of <span id="current-total">RM 0.00</span></p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>404WEAR &copy; 2026 | Academic Project Demo - Simulated Payment System</p>
+            <p>This is a demonstration only. No real transactions are processed.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Shopping cart data
+        let cart = [];
+        let currentStep = 1;
+        let selectedPaymentMethod = 'credit-card';
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL parameters for product data
+            checkUrlParameters();
+            
+            // Initialize event listeners
+            initializeEventListeners();
+            
+            // Update cart display
+            updateCartDisplay();
+            
+            // Update demo instructions
+            updateDemoInstructions();
+        });
+        
+        // Check for URL parameters and add product to cart
+        function checkUrlParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.has('product')) {
+                const productName = urlParams.get('product');
+                const price = parseFloat(urlParams.get('price')) || 0;
+                const quantity = parseInt(urlParams.get('quantity')) || 1;
+                const image = urlParams.get('image') || 'default';
+                
+                // Add item to cart
+                addToCart(productName, price, quantity, image);
+                
+                // Clean URL (remove parameters) to avoid re-adding on refresh
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+        
+        // Add item to cart
+        function addToCart(name, price, quantity = 1, image = 'default') {
+            // Check if item already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.name === name);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if item exists
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item to cart
+                cart.push({
+                    id: Date.now() + Math.random(),
+                    name: name,
+                    price: price,
+                    quantity: quantity,
+                    image: image
+                });
+            }
+            
+            // Update cart display
+            updateCartDisplay();
+            updateDemoInstructions();
+        }
+        
+        // Remove item from cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartDisplay();
+            updateDemoInstructions();
+        }
+        
+        // Update item quantity in cart
+        function updateQuantity(itemId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(itemId);
+                return;
+            }
+            
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity = newQuantity;
+                updateCartDisplay();
+                updateDemoInstructions();
+            }
+        }
+        
+        // Calculate cart totals
+        function calculateTotals() {
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+            
+            const shipping = 10.00;
+            const tax = subtotal * 0.06;
+            const total = subtotal + shipping + tax;
+            
+            return {
+                subtotal: subtotal.toFixed(2),
+                shipping: shipping.toFixed(2),
+                tax: tax.toFixed(2),
+                total: total.toFixed(2)
+            };
+        }
+        
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totals = calculateTotals();
+            
+            // Update summary totals
+            document.getElementById('subtotal').textContent = `RM ${totals.subtotal}`;
+            document.getElementById('tax').textContent = `RM ${totals.tax}`;
+            document.getElementById('total').textContent = `RM ${totals.total}`;
+            
+            // Clear cart items container
+            cartItemsContainer.innerHTML = '';
+            
+            // If cart is empty, show empty message
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <p>Add items from the Wix store to see them here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Add each cart item to display
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <div class="item-image">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">RM ${item.price.toFixed(2)}</div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">Remove</button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.quantity-btn.decrease').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    const item = cart.find(item => item.id == itemId);
+                    if (item) {
+                        updateQuantity(itemId, item.quantity - 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.increase').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    const item = cart.find(item => item.id == itemId);
+                    if (item) {
+                        updateQuantity(itemId, item.quantity + 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    removeFromCart(itemId);
+                });
+            });
+        }
+        
+        // Update demo instructions
+        function updateDemoInstructions() {
+            const totals = calculateTotals();
+            document.getElementById('item-count').textContent = cart.length;
+            document.getElementById('current-total').textContent = `RM ${totals.total}`;
+        }
+        
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Proceed to details button
+            document.getElementById('proceed-btn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Please add items to your cart before proceeding.');
+                    return;
+                }
+                
+                document.querySelector('.cart-section').style.display = 'none';
+                document.querySelector('.order-summary').style.display = 'none';
+                document.getElementById('customer-section').style.display = 'block';
+                
+                updateStep(2);
+            });
+            
+            // Reset cart button
+            document.getElementById('reset-cart').addEventListener('click', function() {
+                cart = [];
+                updateCartDisplay();
+                updateDemoInstructions();
+            });
+            
+            // Back to cart button
+            document.getElementById('back-to-cart').addEventListener('click', function() {
+                document.getElementById('customer-section').style.display = 'none';
+                document.querySelector('.cart-section').style.display = 'block';
+                document.querySelector('.order-summary').style.display = 'block';
+                
+                updateStep(1);
+            });
+            
+            // Proceed to payment button
+            document.getElementById('proceed-to-payment').addEventListener('click', function() {
+                // Basic form validation
+                const fullName = document.getElementById('full-name').value;
+                const email = document.getElementById('email').value;
+                
+                if (!fullName || !email) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                document.getElementById('customer-section').style.display = 'none';
+                document.getElementById('payment-section').style.display = 'block';
+                
+                updateStep(3);
+            });
+            
+            // Back to details button
+            document.getElementById('back-to-details').addEventListener('click', function() {
+                document.getElementById('payment-section').style.display = 'none';
+                document.getElementById('customer-section').style.display = 'block';
+                
+                updateStep(2);
+            });
+            
+            // Payment method selection
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    document.querySelectorAll('.payment-method').forEach(m => {
+                        m.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.id;
+                });
+            });
+            
+            // Complete payment button
+            document.getElementById('complete-payment').addEventListener('click', function() {
+                // Simulate payment processing
+                const cardNumber = document.getElementById('card-number').value;
+                
+                if (!cardNumber || cardNumber.replace(/\s/g, '').length !== 16) {
+                    alert('Please enter a valid 16-digit card number.');
+                    return;
+                }
+                
+                // Show loading effect
+                const button = this;
+                const originalText = button.textContent;
+                button.textContent = 'Processing...';
+                button.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // Generate receipt
+                    generateReceipt();
+                    
+                    // Hide payment section, show receipt
+                    document.getElementById('payment-section').style.display = 'none';
+                    document.getElementById('receipt-section').style.display = 'block';
+                    
+                    updateStep(4);
+                    
+                    // Reset button
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 1500);
+            });
+            
+            // Start new order button
+            document.getElementById('new-order').addEventListener('click', function() {
+                // Reset cart
+                cart = [];
+                updateCartDisplay();
+                updateDemoInstructions();
+                
+                // Reset form values
+                document.getElementById('full-name').value = 'Isabel Sia En Xi';
+                document.getElementById('email').value = 'isabel@example.com';
+                document.getElementById('phone').value = '1234567890';
+                document.getElementById('address').value = '123 Fashion Street, Kuala Lumpur, Malaysia';
+                document.getElementById('card-number').value = '4242 4242 4242 4242';
+                document.getElementById('expiry').value = '12/28';
+                document.getElementById('cvv').value = '123';
+                document.getElementById('card-name').value = 'Isabel Sia';
+                
+                // Reset payment method
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('selected');
+                });
+                document.getElementById('credit-card').classList.add('selected');
+                selectedPaymentMethod = 'credit-card';
+                
+                // Show cart, hide receipt
+                document.querySelector('.cart-section').style.display = 'block';
+                document.querySelector('.order-summary').style.display = 'block';
+                document.getElementById('receipt-section').style.display = 'none';
+                
+                updateStep(1);
+            });
+        }
+        
+        // Update checkout steps
+        function updateStep(stepNumber) {
+            currentStep = stepNumber;
+            
+            // Reset all steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // Mark previous steps as completed, current as active
+            for (let i = 1; i <= 4; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (i < stepNumber) {
+                    stepElement.classList.add('completed');
+                } else if (i === stepNumber) {
+                    stepElement.classList.add('active');
+                }
+            }
+        }
+        
+        // Generate receipt
+        function generateReceipt() {
+            const totals = calculateTotals();
+            const now = new Date();
+            const orderId = `404-${Math.floor(1000 + Math.random() * 9000)}`;
+            
+            // Format date
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('en-US', options);
+            
+            // Update receipt details
+            document.getElementById('receipt-order-id').textContent = orderId;
+            document.getElementById('receipt-date').textContent = formattedDate;
+            document.getElementById('receipt-customer').textContent = document.getElementById('full-name').value;
+            document.getElementById('receipt-email').textContent = document.getElementById('email').value;
+            
+            // Set payment method text
+            let paymentMethodText = 'Credit Card';
+            if (selectedPaymentMethod === 'paypal') {
+                paymentMethodText = 'PayPal';
+            } else if (selectedPaymentMethod === 'bank-transfer') {
+                paymentMethodText = 'Bank Transfer';
+            }
+            document.getElementById('receipt-payment-method').textContent = paymentMethodText;
+            
+            // Update receipt totals
+            document.getElementById('receipt-subtotal').textContent = `RM ${totals.subtotal}`;
+            document.getElementById('receipt-shipping').textContent = `RM ${totals.shipping}`;
+            document.getElementById('receipt-tax').textContent = `RM ${totals.tax}`;
+            document.getElementById('receipt-total').textContent = `RM ${totals.total}`;
+            
+            // Add items to receipt
+            const receiptItemsList = document.getElementById('receipt-items-list');
+            receiptItemsList.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'receipt-item';
+                itemElement.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>RM ${(item.price * item.quantity).toFixed(2)}</span>
+                `;
+                receiptItemsList.appendChild(itemElement);
+            });
+        }
+        
+        // Function to simulate adding an item via URL (for testing)
+        function simulateUrlAdd() {
+            const testProducts = [
+                { product: 'Knitted Golf Sweater', price: 275 },
+                { product: 'Ceramic Flower Vase', price: 270 },
+                { product: 'Minimalist Tote Bag', price: 200 },
+                { product: 'Round Eyeglasses', price: 80 }
+            ];
+            
+            const randomProduct = testProducts[Math.floor(Math.random() * testProducts.length)];
+            const quantity = Math.floor(Math.random() * 3) + 1;
+            
+            addToCart(randomProduct.product, randomProduct.price, quantity);
+        }
+        
+        // For testing: Add sample items on page load if cart is empty
+        window.addEventListener('load', function() {
+            // Check if cart is empty after URL params are processed
+            setTimeout(() => {
+                if (cart.length === 0) {
+                    // Add a sample item for demo purposes
+                    addToCart('Premium Wireless Headphones', 349.99, 1);
+                    addToCart('Limited Edition T-Shirt', 49.99, 2);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
